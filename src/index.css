@@ -16,3 +16,11 @@ input, textarea { display: block; width: 100%; padding: .6rem; margin: .3rem 0 .
 .card button { margin-top: auto; }
 .price { font-weight: 700; font-size: 1.2rem; }
 .error { color: #b3261e; }
+.detail, .checkout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.list { padding: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; background: #fff; padding: .8rem; margin-bottom: .6rem; border-radius: 8px; }
+.row img { width: 80px; }
+.grow { flex: 1; min-width: 150px; }
+@media (max-width: 700px) {
+  .detail, .checkout { grid-template-columns: 1fr; }
+}
