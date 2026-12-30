@@ -3,7 +3,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import { clearCart } from '../redux/cartSlice';
 import { selectCartItems, selectCartTotal } from '../redux/selectors';
+import formatPrice from '../utils/formatPrice';
 
+// Dummy checkout form with an order summary
 export default function Checkout() {
   const items = useSelector(selectCartItems);
   const total = useSelector(selectCartTotal);
@@ -18,6 +20,7 @@ export default function Checkout() {
     return () => clearTimeout(timer);
   }, [placed, navigate]);
 
+  // Runs only after the browser has validated the form
   const handleSubmit = (e) => {
     e.preventDefault();
     dispatch(clearCart());
@@ -41,10 +44,10 @@ export default function Checkout() {
         <h2>Order summary</h2>
         <ul>
           {items.map((i) => (
-            <li key={i.id}>{i.title} × {i.quantity}: ${(i.price * i.quantity).toFixed(2)}</li>
+            <li key={i.id}>{i.title} × {i.quantity}: {formatPrice(i.price * i.quantity)}</li>
           ))}
         </ul>
-        <strong>Total: ${total.toFixed(2)}</strong>
+        <strong>Total: {formatPrice(total)}</strong>
       </aside>
     </div>
   );

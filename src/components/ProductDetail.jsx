@@ -2,13 +2,16 @@ import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Link, useParams } from 'react-router-dom';
 import { addToCart } from '../redux/cartSlice';
+import formatPrice from '../utils/formatPrice';
 
+// Details of one product, picked by the :id in the URL
 export default function ProductDetail() {
   const { id } = useParams();
   const dispatch = useDispatch();
   const [product, setProduct] = useState(null);
   const [error, setError] = useState('');
 
+  // Fetch again whenever the id changes; abort the old request on cleanup
   useEffect(() => {
     const controller = new AbortController();
     setProduct(null);
@@ -37,7 +40,7 @@ export default function ProductDetail() {
         <p>Category: {product.category}</p>
         <p>Rating: ⭐ {product.rating}</p>
         <p>In stock: {product.stock}</p>
-        <p className="price">${product.price.toFixed(2)}</p>
+        <p className="price">{formatPrice(product.price)}</p>
         <button onClick={() => dispatch(addToCart(product))}>Add to Cart</button>
       </div>
     </article>

@@ -2,6 +2,7 @@ import { useSelector } from 'react-redux';
 import { Link, NavLink } from 'react-router-dom';
 import { selectCartCount } from '../redux/selectors';
 
+// Navigation menu with a live cart item count
 export default function Header() {
   const count = useSelector(selectCartCount);
   return (

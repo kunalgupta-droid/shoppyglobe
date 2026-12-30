@@ -1,12 +1,14 @@
 import PropTypes from 'prop-types';
+import formatPrice from '../utils/formatPrice';
 
+// One cart row. The parent passes the handlers as props
 export default function CartItem({ item, onChange, onRemove }) {
   return (
     <li className="row">
       <img src={item.thumbnail} alt={item.title} loading="lazy" />
       <div className="grow">
         <h3>{item.title}</h3>
-        <p>${item.price.toFixed(2)}</p>
+        <p>{formatPrice(item.price)}</p>
       </div>
       <button aria-label="Decrease quantity" disabled={item.quantity === 1}
         onClick={() => onChange(item.id, -1)}>−</button>

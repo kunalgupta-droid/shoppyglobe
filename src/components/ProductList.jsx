@@ -7,10 +7,12 @@ import { selectSearch } from '../redux/selectors';
 
 const ProductItem = lazy(() => import('./ProductItem'));
 
+// Home page: product grid with search
 export default function ProductList() {
   const { products, loading, error } = useProducts();
   const search = useSelector(selectSearch);
   const dispatch = useDispatch();
+  // Filter by title using the search text from Redux
   const visible = products.filter((p) =>
     p.title.toLowerCase().includes(search.trim().toLowerCase())
   );

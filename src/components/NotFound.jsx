@@ -1,5 +1,6 @@
 import { Link, useLocation, useRouteError } from 'react-router-dom';
 
+// Shown for unknown URLs and for route errors
 export default function NotFound() {
   const { pathname } = useLocation();
   const error = useRouteError();

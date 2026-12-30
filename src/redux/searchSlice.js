@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
+// Stores the search text used to filter the product list
 const searchSlice = createSlice({
   name: 'search',
   initialState: '',
